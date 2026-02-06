@@ -1,0 +1,1314 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tangkuban Perahu - Destinasi Wisata Bandung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .animate-fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    
+    .animate-slide-in-left {
+      animation: slideInLeft 0.8s ease-out forwards;
+    }
+    
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .parallax-bg {
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    
+    .gradient-overlay {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.9) 0%, rgba(147, 51, 234, 0.9) 100%);
+    }
+    
+    .glass-effect {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .dark .glass-effect {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .transition-theme {
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    
+    .carousel-container {
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    
+    .carousel-container::-webkit-scrollbar {
+      display: none;
+    }
+    
+    .weather-icon {
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+    }
+    
+    .chatbot-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+    }
+    
+    .toast {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 1001;
+      transform: translateX(400px);
+      transition: transform 0.3s ease;
+    }
+    
+    .toast.show {
+      transform: translateX(0);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="transition-theme bg-white dark:bg-gray-900 text-gray-900 dark:text-white"><!-- Toast Notification -->
+  <div id="toast" class="toast max-w-sm"></div><!-- Header / Navbar -->
+  <nav id="navbar" class="fixed w-full top-0 z-50 transition-theme glass-effect">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+     <div class="flex items-center space-x-2">
+      <svg class="w-10 h-10" viewbox="0 0 100 100" fill="none"><path d="M50 10 L90 40 L70 80 L30 80 L10 40 Z" fill="currentColor" class="text-indigo-600 dark:text-indigo-400" /> <circle cx="50" cy="50" r="15" fill="currentColor" class="text-purple-600 dark:text-purple-400" />
+      </svg><span class="text-xl font-bold">Tangkuban Perahu</span>
+     </div>
+     <div class="hidden md:flex items-center space-x-6"><a href="#home" class="nav-link hover:text-indigo-600 dark:hover:text-indigo-400 transition">Home</a> <a href="#about" class="nav-link hover:text-indigo-600 dark:hover:text-indigo-400 transition">Tentang</a> <a href="#gallery" class="nav-link hover:text-indigo-600 dark:hover:text-indigo-400 transition">Galeri</a> <a href="#tickets" class="nav-link hover:text-indigo-600 dark:hover:text-indigo-400 transition">Tiket</a> <a href="#events" class="nav-link hover:text-indigo-600 dark:hover:text-indigo-400 transition">Event</a> <a href="#blog" class="nav-link hover:text-indigo-600 dark:hover:text-indigo-400 transition">Blog</a> <a href="#contact" class="nav-link hover:text-indigo-600 dark:hover:text-indigo-400 transition">Kontak</a>
+     </div>
+     <div class="flex items-center space-x-4"><!-- Language Switcher --> <select id="language-select" class="bg-transparent border border-gray-300 dark:border-gray-600 rounded px-2 py-1 text-sm"> <option value="id">🇮🇩 ID</option> <option value="en">🇬🇧 EN</option> </select> <!-- Dark Mode Toggle --> <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+       <svg id="theme-icon-light" class="w-5 h-5 hidden dark:block" fill="currentColor" viewbox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" />
+       </svg>
+       <svg id="theme-icon-dark" class="w-5 h-5 block dark:hidden" fill="currentColor" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+       </svg></button> <!-- Mobile Menu Toggle --> <button id="mobile-menu-toggle" class="md:hidden p-2">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div>
+    </div><!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden pb-4"><a href="#home" class="block py-2 hover:text-indigo-600 dark:hover:text-indigo-400">Home</a> <a href="#about" class="block py-2 hover:text-indigo-600 dark:hover:text-indigo-400">Tentang</a> <a href="#gallery" class="block py-2 hover:text-indigo-600 dark:hover:text-indigo-400">Galeri</a> <a href="#tickets" class="block py-2 hover:text-indigo-600 dark:hover:text-indigo-400">Tiket</a> <a href="#events" class="block py-2 hover:text-indigo-600 dark:hover:text-indigo-400">Event</a> <a href="#blog" class="block py-2 hover:text-indigo-600 dark:hover:text-indigo-400">Blog</a> <a href="#contact" class="block py-2 hover:text-indigo-600 dark:hover:text-indigo-400">Kontak</a>
+    </div>
+   </div>
+  </nav><!-- Hero Section -->
+  <section id="home" class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+   <div class="absolute inset-0 gradient-overlay"></div>
+   <svg class="absolute inset-0 w-full h-full" viewbox="0 0 1200 800" preserveaspectratio="xMidYMid slice"><defs>
+     <lineargradient id="mountain-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:rgb(79,70,229);stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:rgb(147,51,234);stop-opacity:0.8" />
+     </lineargradient>
+    </defs> <path d="M0 600 L200 400 L400 500 L600 300 L800 450 L1000 350 L1200 500 L1200 800 L0 800 Z" fill="url(#mountain-grad)" opacity="0.3" /> <path d="M0 650 L300 500 L600 400 L900 550 L1200 450 L1200 800 L0 800 Z" fill="url(#mountain-grad)" opacity="0.5" /> <circle cx="200" cy="150" r="50" fill="white" opacity="0.3" class="animate-float" /> <circle cx="900" cy="200" r="40" fill="white" opacity="0.2" class="animate-float" style="animation-delay: 1s" />
+   </svg>
+   <div class="relative z-10 text-center px-4 max-w-4xl animate-fade-in-up">
+    <h1 id="hero-title" class="text-5xl md:text-7xl font-bold mb-6 text-white drop-shadow-lg">Tangkuban Perahu</h1>
+    <p id="hero-subtitle" class="text-xl md:text-2xl mb-8 text-white drop-shadow-md">Jelajahi Keajaiban Alam Bandung</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center"><a href="#tickets" class="px-8 py-3 bg-white text-indigo-600 rounded-full font-semibold hover:bg-gray-100 transition transform hover:scale-105">Pesan Tiket</a> <button id="virtual-tour-btn" class="px-8 py-3 bg-transparent border-2 border-white text-white rounded-full font-semibold hover:bg-white hover:text-indigo-600 transition transform hover:scale-105">Virtual Tour 360°</button>
+    </div><!-- Search Bar -->
+    <div class="mt-8 max-w-2xl mx-auto">
+     <div class="glass-effect rounded-full flex items-center px-6 py-3">
+      <svg class="w-5 h-5 text-white mr-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg><input type="text" id="search-bar" placeholder="Cari destinasi, fasilitas, atau event..." class="bg-transparent text-white placeholder-gray-300 flex-1 outline-none">
+     </div>
+    </div>
+   </div><!-- Scroll Indicator -->
+   <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+    </svg>
+   </div>
+  </section><!-- Weather & Statistics Section -->
+  <section class="py-8 bg-gray-100 dark:bg-gray-800 transition-theme">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6"><!-- Weather Widget -->
+     <div class="bg-white dark:bg-gray-700 rounded-xl p-6 shadow-lg transition-theme">
+      <div class="flex items-center justify-between">
+       <div>
+        <p class="text-sm text-gray-600 dark:text-gray-300">Cuaca Hari Ini</p>
+        <p class="text-3xl font-bold">22°C</p>
+        <p class="text-sm">Cerah Berawan</p>
+       </div>
+       <div class="weather-icon text-5xl">
+        ☀️
+       </div>
+      </div>
+     </div><!-- Statistics Counter -->
+     <div class="bg-white dark:bg-gray-700 rounded-xl p-6 shadow-lg transition-theme">
+      <p class="text-sm text-gray-600 dark:text-gray-300">Pengunjung Tahun Ini</p>
+      <p class="text-3xl font-bold text-indigo-600 dark:text-indigo-400" id="visitor-counter">0</p>
+      <p class="text-sm">↑ 15% dari tahun lalu</p>
+     </div>
+     <div class="bg-white dark:bg-gray-700 rounded-xl p-6 shadow-lg transition-theme">
+      <p class="text-sm text-gray-600 dark:text-gray-300">Rating Rata-rata</p>
+      <div class="flex items-center">
+       <p class="text-3xl font-bold text-yellow-500">4.8</p>
+       <div class="ml-2 text-yellow-500 text-xl">
+        ★★★★★
+       </div>
+      </div>
+      <p class="text-sm">Dari 2,547 ulasan</p>
+     </div>
+     <div class="bg-white dark:bg-gray-700 rounded-xl p-6 shadow-lg transition-theme">
+      <p class="text-sm text-gray-600 dark:text-gray-300">Jam Operasional</p>
+      <p class="text-2xl font-bold text-green-600">BUKA</p>
+      <p class="text-sm">08:00 - 17:00 WIB</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- About Section -->
+  <section id="about" class="py-20 bg-white dark:bg-gray-900 transition-theme">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+     <div class="animate-slide-in-left">
+      <h2 id="about-title" class="text-4xl font-bold mb-6">Tentang Tangkuban Perahu</h2>
+      <p id="about-description" class="text-lg text-gray-600 dark:text-gray-300 mb-6">Tangkuban Perahu adalah gunung berapi aktif yang terletak di Jawa Barat, Indonesia. Dengan ketinggian 2.084 meter di atas permukaan laut, gunung ini menawarkan pemandangan kawah spektakuler dan udara sejuk pegunungan.</p>
+      <p class="text-lg text-gray-600 dark:text-gray-300 mb-6">Nama "Tangkuban Perahu" berasal dari legenda Sangkuriang, yang dalam bahasa Sunda berarti "perahu terbalik". Destinasi ini menjadi salah satu ikon wisata Bandung yang wajib dikunjungi.</p>
+      <div class="grid grid-cols-2 gap-4 mt-8">
+       <div class="bg-indigo-50 dark:bg-indigo-900 p-4 rounded-lg">
+        <p class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">2,084m</p>
+        <p class="text-sm">Ketinggian</p>
+       </div>
+       <div class="bg-purple-50 dark:bg-purple-900 p-4 rounded-lg">
+        <p class="text-2xl font-bold text-purple-600 dark:text-purple-400">3</p>
+        <p class="text-sm">Kawah Utama</p>
+       </div>
+      </div>
+     </div>
+     <div class="relative">
+      <div class="rounded-2xl overflow-hidden shadow-2xl">
+       <svg viewbox="0 0 800 600" class="w-full h-auto"><defs>
+         <lineargradient id="crater-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#8b7355;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#654321;stop-opacity:1" />
+         </lineargradient>
+        </defs> <rect width="800" height="600" fill="#87CEEB" /> <ellipse cx="400" cy="300" rx="350" ry="200" fill="url(#crater-grad)" /> <ellipse cx="400" cy="300" rx="250" ry="140" fill="#9b8772" /> <ellipse cx="400" cy="310" rx="180" ry="90" fill="#a0988d" /> <path d="M100 500 Q200 450 300 480 T500 460 T700 500 L700 600 L100 600 Z" fill="#4a7c59" /> <circle cx="150" cy="100" r="60" fill="white" opacity="0.7" /> <circle cx="180" cy="110" r="50" fill="white" opacity="0.6" />
+       </svg>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Filter & Category Section -->
+  <section class="py-12 bg-gray-100 dark:bg-gray-800 transition-theme">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h3 class="text-2xl font-bold mb-6 text-center">Kategori Destinasi</h3>
+    <div class="flex flex-wrap justify-center gap-4"><button class="filter-btn px-6 py-2 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 transition" data-category="all">Semua</button> <button class="filter-btn px-6 py-2 bg-white dark:bg-gray-700 rounded-full hover:bg-indigo-600 hover:text-white transition" data-category="kawah">Kawah</button> <button class="filter-btn px-6 py-2 bg-white dark:bg-gray-700 rounded-full hover:bg-indigo-600 hover:text-white transition" data-category="hutan">Hutan</button> <button class="filter-btn px-6 py-2 bg-white dark:bg-gray-700 rounded-full hover:bg-indigo-600 hover:text-white transition" data-category="kuliner">Kuliner</button> <button class="filter-btn px-6 py-2 bg-white dark:bg-gray-700 rounded-full hover:bg-indigo-600 hover:text-white transition" data-category="spot-foto">Spot Foto</button>
+    </div>
+   </div>
+  </section><!-- Gallery Section -->
+  <section id="gallery" class="py-20 bg-white dark:bg-gray-900 transition-theme">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-4xl font-bold mb-12 text-center">Galeri Foto &amp; Video</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+     <div class="gallery-item relative overflow-hidden rounded-xl shadow-lg cursor-pointer transform hover:scale-105 transition" data-category="kawah">
+      <svg viewbox="0 0 400 300" class="w-full h-auto"><rect width="400" height="300" fill="#87CEEB" /> <ellipse cx="200" cy="180" rx="150" ry="80" fill="#8b7355" /> <ellipse cx="200" cy="185" rx="100" ry="50" fill="#a0988d" /> <text x="200" y="280" text-anchor="middle" fill="white" font-size="20" font-weight="bold">
+        Kawah Ratu
+       </text>
+      </svg>
+      <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 transition flex items-center justify-center"><span class="text-white text-xl opacity-0 hover:opacity-100 transition">🔍 Lihat Detail</span>
+      </div>
+     </div>
+     <div class="gallery-item relative overflow-hidden rounded-xl shadow-lg cursor-pointer transform hover:scale-105 transition" data-category="kawah">
+      <svg viewbox="0 0 400 300" class="w-full h-auto"><rect width="400" height="300" fill="#89CFF0" /> <ellipse cx="200" cy="200" rx="140" ry="70" fill="#9b8772" /> <path d="M50 250 Q100 230 150 250 T250 240 T350 250 L350 300 L50 300 Z" fill="#5a8a6e" /> <text x="200" y="280" text-anchor="middle" fill="white" font-size="20" font-weight="bold">
+        Kawah Upas
+       </text>
+      </svg>
+     </div>
+     <div class="gallery-item relative overflow-hidden rounded-xl shadow-lg cursor-pointer transform hover:scale-105 transition" data-category="hutan">
+      <svg viewbox="0 0 400 300" class="w-full h-auto"><rect width="400" height="300" fill="#87CEEB" /> <path d="M0 250 L400 250 L400 300 L0 300 Z" fill="#4a7c59" /> <path d="M100 250 L120 180 L140 250 Z" fill="#2d5a3d" /> <path d="M200 250 L225 160 L250 250 Z" fill="#2d5a3d" /> <path d="M300 250 L320 190 L340 250 Z" fill="#2d5a3d" /> <text x="200" y="280" text-anchor="middle" fill="white" font-size="20" font-weight="bold">
+        Hutan Pinus
+       </text>
+      </svg>
+     </div>
+     <div class="gallery-item relative overflow-hidden rounded-xl shadow-lg cursor-pointer transform hover:scale-105 transition" data-category="spot-foto">
+      <svg viewbox="0 0 400 300" class="w-full h-auto"><rect width="400" height="300" fill="#ffd89b" /> <text x="200" y="150" text-anchor="middle" fill="#8b4513" font-size="80">
+        📸
+       </text> <text x="200" y="280" text-anchor="middle" fill="white" font-size="20" font-weight="bold">
+        Spot Foto Instagramable
+       </text>
+      </svg>
+     </div>
+     <div class="gallery-item relative overflow-hidden rounded-xl shadow-lg cursor-pointer transform hover:scale-105 transition" data-category="kuliner">
+      <svg viewbox="0 0 400 300" class="w-full h-auto"><rect width="400" height="300" fill="#ffb347" /> <text x="200" y="150" text-anchor="middle" fill="#8b4513" font-size="80">
+        🍜
+       </text> <text x="200" y="280" text-anchor="middle" fill="white" font-size="20" font-weight="bold">
+        Kuliner Lokal
+       </text>
+      </svg>
+     </div>
+     <div class="gallery-item relative overflow-hidden rounded-xl shadow-lg cursor-pointer transform hover:scale-105 transition" data-category="kawah">
+      <svg viewbox="0 0 400 300" class="w-full h-auto"><rect width="400" height="300" fill="#87CEEB" /> <ellipse cx="200" cy="190" rx="130" ry="65" fill="#8b7355" /> <circle cx="200" cy="80" r="40" fill="white" opacity="0.8" /> <text x="200" y="280" text-anchor="middle" fill="white" font-size="20" font-weight="bold">
+        Kawah Domas
+       </text>
+      </svg>
+     </div>
+    </div><!-- Video Section -->
+    <div class="mt-12 text-center"><button id="play-video-btn" class="inline-flex items-center px-8 py-4 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 transition transform hover:scale-105">
+      <svg class="w-6 h-6 mr-2" fill="currentColor" viewbox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" />
+      </svg> Tonton Video Tour </button>
+    </div>
+   </div>
+  </section><!-- Tickets & Schedule Section -->
+  <section id="tickets" class="py-20 bg-gray-100 dark:bg-gray-800 transition-theme">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-4xl font-bold mb-12 text-center">Tiket &amp; Jadwal Kunjungan</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+     <div class="bg-white dark:bg-gray-700 rounded-xl p-8 shadow-xl transition-theme">
+      <div class="text-center mb-6">
+       <div class="text-5xl mb-4">
+        🎫
+       </div>
+       <h3 class="text-2xl font-bold mb-2">Domestik</h3>
+       <p class="text-gray-600 dark:text-gray-300">Wisatawan Lokal</p>
+      </div>
+      <div class="text-center mb-6"><span class="text-4xl font-bold text-indigo-600 dark:text-indigo-400">Rp 30.000</span>
+       <p class="text-sm text-gray-600 dark:text-gray-300">per orang</p>
+      </div>
+      <ul class="space-y-3 mb-6">
+       <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Akses ke semua kawah</li>
+       <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Area parkir</li>
+       <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Toilet umum</li>
+      </ul><button class="w-full px-6 py-3 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 transition" onclick="document.getElementById('reservation-section').scrollIntoView({behavior: 'smooth'})">Pesan Sekarang</button>
+     </div>
+     <div class="bg-gradient-to-br from-indigo-600 to-purple-600 text-white rounded-xl p-8 shadow-xl transform scale-105">
+      <div class="text-center mb-6">
+       <div class="text-5xl mb-4">
+        ⭐
+       </div>
+       <h3 class="text-2xl font-bold mb-2">VIP Package</h3>
+       <p class="text-indigo-100">Pengalaman Premium</p>
+      </div>
+      <div class="text-center mb-6"><span class="text-4xl font-bold">Rp 150.000</span>
+       <p class="text-sm text-indigo-100">per orang</p>
+      </div>
+      <ul class="space-y-3 mb-6">
+       <li class="flex items-center"><span class="text-yellow-300 mr-2">✓</span> Semua fasilitas reguler</li>
+       <li class="flex items-center"><span class="text-yellow-300 mr-2">✓</span> Pemandu wisata pribadi</li>
+       <li class="flex items-center"><span class="text-yellow-300 mr-2">✓</span> Foto profesional</li>
+       <li class="flex items-center"><span class="text-yellow-300 mr-2">✓</span> Snack &amp; minuman</li>
+       <li class="flex items-center"><span class="text-yellow-300 mr-2">✓</span> Merchandise eksklusif</li>
+      </ul><button class="w-full px-6 py-3 bg-white text-indigo-600 rounded-full hover:bg-gray-100 transition" onclick="document.getElementById('reservation-section').scrollIntoView({behavior: 'smooth'})">Pesan Sekarang</button>
+     </div>
+     <div class="bg-white dark:bg-gray-700 rounded-xl p-8 shadow-xl transition-theme">
+      <div class="text-center mb-6">
+       <div class="text-5xl mb-4">
+        🌍
+       </div>
+       <h3 class="text-2xl font-bold mb-2">Internasional</h3>
+       <p class="text-gray-600 dark:text-gray-300">Foreign Tourists</p>
+      </div>
+      <div class="text-center mb-6"><span class="text-4xl font-bold text-indigo-600 dark:text-indigo-400">Rp 50.000</span>
+       <p class="text-sm text-gray-600 dark:text-gray-300">per person</p>
+      </div>
+      <ul class="space-y-3 mb-6">
+       <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Access to all craters</li>
+       <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Parking area</li>
+       <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Public facilities</li>
+       <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> English guide map</li>
+      </ul><button class="w-full px-6 py-3 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 transition" onclick="document.getElementById('reservation-section').scrollIntoView({behavior: 'smooth'})">Book Now</button>
+     </div>
+    </div><!-- Schedule Info -->
+    <div class="mt-12 bg-white dark:bg-gray-700 rounded-xl p-8 shadow-xl transition-theme">
+     <h3 class="text-2xl font-bold mb-6 text-center">Jadwal Operasional</h3>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div>
+       <h4 class="font-bold mb-4 text-lg">Jam Buka</h4>
+       <div class="space-y-2">
+        <div class="flex justify-between p-3 bg-gray-50 dark:bg-gray-600 rounded">
+         <span>Senin - Jumat</span><span class="font-bold">08:00 - 17:00 WIB</span>
+        </div>
+        <div class="flex justify-between p-3 bg-gray-50 dark:bg-gray-600 rounded">
+         <span>Sabtu - Minggu</span><span class="font-bold">07:00 - 18:00 WIB</span>
+        </div>
+        <div class="flex justify-between p-3 bg-gray-50 dark:bg-gray-600 rounded">
+         <span>Hari Libur</span><span class="font-bold">07:00 - 18:00 WIB</span>
+        </div>
+       </div>
+      </div>
+      <div>
+       <h4 class="font-bold mb-4 text-lg">Informasi Penting</h4>
+       <ul class="space-y-2">
+        <li class="flex items-start"><span class="text-indigo-600 mr-2">ℹ️</span><span>Tiket dapat dibeli secara online atau langsung di lokasi</span></li>
+        <li class="flex items-start"><span class="text-indigo-600 mr-2">ℹ️</span><span>Diskon grup tersedia untuk 10+ orang</span></li>
+        <li class="flex items-start"><span class="text-indigo-600 mr-2">ℹ️</span><span>Anak di bawah 3 tahun gratis</span></li>
+        <li class="flex items-start"><span class="text-indigo-600 mr-2">ℹ️</span><span>Parkir kendaraan sudah termasuk</span></li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Facilities Section -->
+  <section class="py-20 bg-white dark:bg-gray-900 transition-theme">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-4xl font-bold mb-12 text-center">Fasilitas &amp; Layanan</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+     <div class="text-center p-6 bg-gray-50 dark:bg-gray-800 rounded-xl hover:shadow-lg transition">
+      <div class="text-5xl mb-3">
+       🅿️
+      </div>
+      <h3 class="font-bold">Parkir Luas</h3>
+     </div>
+     <div class="text-center p-6 bg-gray-50 dark:bg-gray-800 rounded-xl hover:shadow-lg transition">
+      <div class="text-5xl mb-3">
+       🚻
+      </div>
+      <h3 class="font-bold">Toilet Bersih</h3>
+     </div>
+     <div class="text-center p-6 bg-gray-50 dark:bg-gray-800 rounded-xl hover:shadow-lg transition">
+      <div class="text-5xl mb-3">
+       🍴
+      </div>
+      <h3 class="font-bold">Restoran</h3>
+     </div>
+     <div class="text-center p-6 bg-gray-50 dark:bg-gray-800 rounded-xl hover:shadow-lg transition">
+      <div class="text-5xl mb-3">
+       🛍️
+      </div>
+      <h3 class="font-bold">Toko Souvenir</h3>
+     </div>
+     <div class="text-center p-6 bg-gray-50 dark:bg-gray-800 rounded-xl hover:shadow-lg transition">
+      <div class="text-5xl mb-3">
+       📍
+      </div>
+      <h3 class="font-bold">Info Center</h3>
+     </div>
+     <div class="text-center p-6 bg-gray-50 dark:bg-gray-800 rounded-xl hover:shadow-lg transition">
+      <div class="text-5xl mb-3">
+       📶
+      </div>
+      <h3 class="font-bold">WiFi Gratis</h3>
+     </div>
+     <div class="text-center p-6 bg-gray-50 dark:bg-gray-800 rounded-xl hover:shadow-lg transition">
+      <div class="text-5xl mb-3">
+       🚑
+      </div>
+      <h3 class="font-bold">P3K</h3>
+     </div>
+     <div class="text-center p-6 bg-gray-50 dark:bg-gray-800 rounded-xl hover:shadow-lg transition">
+      <div class="text-5xl mb-3">
+       ♿
+      </div>
+      <h3 class="font-bold">Akses Difabel</h3>
+     </div>
+    </div>
+   </div>
+  </section><!-- Events Section -->
+  <section id="events" class="py-20 bg-gray-100 dark:bg-gray-800 transition-theme">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-4xl font-bold mb-12 text-center">Event &amp; Kegiatan</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+     <div class="bg-white dark:bg-gray-700 rounded-xl overflow-hidden shadow-lg transition-theme">
+      <div class="h-48 bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center text-white">
+       <div class="text-center">
+        <div class="text-6xl mb-2">
+         🎉
+        </div>
+        <p class="text-xl font-bold">Festival Budaya</p>
+       </div>
+      </div>
+      <div class="p-6">
+       <div class="flex items-center text-sm text-gray-600 dark:text-gray-300 mb-2"><span class="mr-2">📅</span> 15-17 Desember 2024
+       </div>
+       <h3 class="text-xl font-bold mb-2">Festival Seni &amp; Budaya Sunda</h3>
+       <p class="text-gray-600 dark:text-gray-300 mb-4">Pertunjukan seni tradisional, pameran kerajinan, dan kuliner khas Sunda.</p><button class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Selengkapnya →</button>
+      </div>
+     </div>
+     <div class="bg-white dark:bg-gray-700 rounded-xl overflow-hidden shadow-lg transition-theme">
+      <div class="h-48 bg-gradient-to-br from-green-400 to-teal-500 flex items-center justify-center text-white">
+       <div class="text-center">
+        <div class="text-6xl mb-2">
+         🏃
+        </div>
+        <p class="text-xl font-bold">Marathon</p>
+       </div>
+      </div>
+      <div class="p-6">
+       <div class="flex items-center text-sm text-gray-600 dark:text-gray-300 mb-2"><span class="mr-2">📅</span> 10 Januari 2025
+       </div>
+       <h3 class="text-xl font-bold mb-2">Tangkuban Perahu Trail Run</h3>
+       <p class="text-gray-600 dark:text-gray-300 mb-4">Lomba lari trail dengan rute menantang di sekitar kawasan Tangkuban Perahu.</p><button class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Selengkapnya →</button>
+      </div>
+     </div>
+     <div class="bg-white dark:bg-gray-700 rounded-xl overflow-hidden shadow-lg transition-theme">
+      <div class="h-48 bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center text-white">
+       <div class="text-center">
+        <div class="text-6xl mb-2">
+         📸
+        </div>
+        <p class="text-xl font-bold">Photography</p>
+       </div>
+      </div>
+      <div class="p-6">
+       <div class="flex items-center text-sm text-gray-600 dark:text-gray-300 mb-2"><span class="mr-2">📅</span> Setiap Akhir Pekan
+       </div>
+       <h3 class="text-xl font-bold mb-2">Sunrise Photography Tour</h3>
+       <p class="text-gray-600 dark:text-gray-300 mb-4">Paket khusus foto sunrise dengan pemandu profesional.</p><button class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Selengkapnya →</button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Testimonials Carousel -->
+  <section class="py-20 bg-white dark:bg-gray-900 transition-theme">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-4xl font-bold mb-12 text-center">Testimoni Pengunjung</h2>
+    <div class="relative">
+     <div id="testimonials-carousel" class="carousel-container flex overflow-x-auto gap-6 pb-4"><!-- Testimonials will be loaded here -->
+     </div><button id="prev-testimonial" class="absolute left-0 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-700 p-3 rounded-full shadow-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg></button> <button id="next-testimonial" class="absolute right-0 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-700 p-3 rounded-full shadow-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg></button>
+    </div>
+   </div>
+  </section><!-- Blog Section -->
+  <section id="blog" class="py-20 bg-gray-100 dark:bg-gray-800 transition-theme">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-4xl font-bold mb-12 text-center">Artikel &amp; Blog Wisata</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+     <article class="bg-white dark:bg-gray-700 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition">
+      <div class="h-48 bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center text-white text-6xl">
+       🌋
+      </div>
+      <div class="p-6">
+       <div class="text-sm text-gray-600 dark:text-gray-300 mb-2">
+        5 Desember 2024
+       </div>
+       <h3 class="text-xl font-bold mb-3">Sejarah Legenda Sangkuriang</h3>
+       <p class="text-gray-600 dark:text-gray-300 mb-4">Kisah mistis di balik nama Tangkuban Perahu yang terkenal hingga saat ini.</p>
+       <div class="flex items-center justify-between"><button class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Baca Selengkapnya →</button>
+        <div class="flex gap-2"><button class="p-2 hover:bg-gray-100 dark:hover:bg-gray-600 rounded-full transition" title="Bagikan">
+          <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M15 8a3 3 0 10-2.977-2.63l-4.94 2.47a3 3 0 100 4.319l4.94 2.47a3 3 0 10.895-1.789l-4.94-2.47a3.027 3.027 0 000-.74l4.94-2.47C13.456 7.68 14.19 8 15 8z" />
+          </svg></button>
+        </div>
+       </div>
+      </div>
+     </article>
+     <article class="bg-white dark:bg-gray-700 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition">
+      <div class="h-48 bg-gradient-to-br from-green-400 to-teal-500 flex items-center justify-center text-white text-6xl">
+       🥾
+      </div>
+      <div class="p-6">
+       <div class="text-sm text-gray-600 dark:text-gray-300 mb-2">
+        2 Desember 2024
+       </div>
+       <h3 class="text-xl font-bold mb-3">Tips Mendaki yang Aman</h3>
+       <p class="text-gray-600 dark:text-gray-300 mb-4">Panduan lengkap untuk pendakian yang nyaman dan aman di Tangkuban Perahu.</p>
+       <div class="flex items-center justify-between"><button class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Baca Selengkapnya →</button>
+        <div class="flex gap-2"><button class="p-2 hover:bg-gray-100 dark:hover:bg-gray-600 rounded-full transition" title="Bagikan">
+          <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M15 8a3 3 0 10-2.977-2.63l-4.94 2.47a3 3 0 100 4.319l4.94 2.47a3 3 0 10.895-1.789l-4.94-2.47a3.027 3.027 0 000-.74l4.94-2.47C13.456 7.68 14.19 8 15 8z" />
+          </svg></button>
+        </div>
+       </div>
+      </div>
+     </article>
+     <article class="bg-white dark:bg-gray-700 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition">
+      <div class="h-48 bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center text-white text-6xl">
+       🍜
+      </div>
+      <div class="p-6">
+       <div class="text-sm text-gray-600 dark:text-gray-300 mb-2">
+        28 November 2024
+       </div>
+       <h3 class="text-xl font-bold mb-3">Kuliner Khas yang Wajib Dicoba</h3>
+       <p class="text-gray-600 dark:text-gray-300 mb-4">Rekomendasi makanan tradisional Sunda yang lezat di sekitar area wisata.</p>
+       <div class="flex items-center justify-between"><button class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Baca Selengkapnya →</button>
+        <div class="flex gap-2"><button class="p-2 hover:bg-gray-100 dark:hover:bg-gray-600 rounded-full transition" title="Bagikan">
+          <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M15 8a3 3 0 10-2.977-2.63l-4.94 2.47a3 3 0 100 4.319l4.94 2.47a3 3 0 10.895-1.789l-4.94-2.47a3.027 3.027 0 000-.74l4.94-2.47C13.456 7.68 14.19 8 15 8z" />
+          </svg></button>
+        </div>
+       </div>
+      </div>
+     </article>
+    </div>
+   </div>
+  </section><!-- Map Integration -->
+  <section class="py-20 bg-white dark:bg-gray-900 transition-theme">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-4xl font-bold mb-12 text-center">Lokasi &amp; Petunjuk Arah</h2>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+     <div class="bg-gray-200 dark:bg-gray-700 rounded-xl overflow-hidden h-96 flex items-center justify-center">
+      <svg viewbox="0 0 600 400" class="w-full h-full"><rect width="600" height="400" fill="#e5e7eb" /> <path d="M100 300 L150 250 L200 280 L250 240 L300 270 L350 230 L400 260 L450 220 L500 250 L500 400 L100 400 Z" fill="#9ca3af" opacity="0.5" /> <circle cx="300" cy="200" r="40" fill="#ef4444" /> <circle cx="300" cy="200" r="30" fill="#ef4444" opacity="0.5" /> <circle cx="300" cy="200" r="20" fill="#ef4444" opacity="0.3" /> <path d="M300 180 L300 220 M280 200 L320 200" stroke="white" stroke-width="4" /> <text x="300" y="350" text-anchor="middle" fill="#374151" font-size="20" font-weight="bold">
+        Tangkuban Perahu
+       </text> <text x="300" y="375" text-anchor="middle" fill="#6b7280" font-size="14">
+        Lembang, Bandung Barat
+       </text>
+      </svg>
+     </div>
+     <div class="space-y-6">
+      <div>
+       <h3 class="text-2xl font-bold mb-4">Informasi Lokasi</h3>
+       <div class="space-y-3">
+        <div class="flex items-start"><span class="text-2xl mr-3">📍</span>
+         <div>
+          <p class="font-semibold">Alamat Lengkap</p>
+          <p class="text-gray-600 dark:text-gray-300">Jl. Tangkuban Parahu, Lembang, Kabupaten Bandung Barat, Jawa Barat 40391</p>
+         </div>
+        </div>
+        <div class="flex items-start"><span class="text-2xl mr-3">🚗</span>
+         <div>
+          <p class="font-semibold">Dari Bandung</p>
+          <p class="text-gray-600 dark:text-gray-300">± 30 km (45-60 menit berkendara)</p>
+         </div>
+        </div>
+        <div class="flex items-start"><span class="text-2xl mr-3">✈️</span>
+         <div>
+          <p class="font-semibold">Dari Bandara Husein Sastranegara</p>
+          <p class="text-gray-600 dark:text-gray-300">± 35 km (60-75 menit berkendara)</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <h3 class="text-xl font-bold mb-3">Akses Transportasi</h3>
+       <div class="space-y-2">
+        <div class="p-3 bg-gray-50 dark:bg-gray-800 rounded-lg"><span class="font-semibold">🚙 Kendaraan Pribadi</span>
+         <p class="text-sm text-gray-600 dark:text-gray-300">Rute: Bandung → Lembang → Tangkuban Perahu</p>
+        </div>
+        <div class="p-3 bg-gray-50 dark:bg-gray-800 rounded-lg"><span class="font-semibold">🚕 Travel/Taksi Online</span>
+         <p class="text-sm text-gray-600 dark:text-gray-300">Tersedia dari pusat kota Bandung</p>
+        </div>
+        <div class="p-3 bg-gray-50 dark:bg-gray-800 rounded-lg"><span class="font-semibold">🚌 Tur Bus Wisata</span>
+         <p class="text-sm text-gray-600 dark:text-gray-300">Paket wisata dengan tour guide</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Reservation Form -->
+  <section id="reservation-section" class="py-20 bg-gray-100 dark:bg-gray-800 transition-theme">
+   <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-4xl font-bold mb-12 text-center">Form Pemesanan / Reservasi</h2>
+    <div class="bg-white dark:bg-gray-700 rounded-xl p-8 shadow-xl transition-theme">
+     <form id="reservation-form" class="space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+       <div><label for="res-name" class="block text-sm font-semibold mb-2">Nama Lengkap *</label> <input type="text" id="res-name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-600 focus:ring-2 focus:ring-indigo-500 outline-none transition">
+       </div>
+       <div><label for="res-email" class="block text-sm font-semibold mb-2">Email *</label> <input type="email" id="res-email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-600 focus:ring-2 focus:ring-indigo-500 outline-none transition">
+       </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+       <div><label for="res-phone" class="block text-sm font-semibold mb-2">No. Telepon *</label> <input type="tel" id="res-phone" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-600 focus:ring-2 focus:ring-indigo-500 outline-none transition">
+       </div>
+       <div><label for="res-date" class="block text-sm font-semibold mb-2">Tanggal Kunjungan *</label> <input type="date" id="res-date" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-600 focus:ring-2 focus:ring-indigo-500 outline-none transition">
+       </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+       <div><label for="res-ticket-type" class="block text-sm font-semibold mb-2">Jenis Tiket *</label> <select id="res-ticket-type" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-600 focus:ring-2 focus:ring-indigo-500 outline-none transition"> <option value="">Pilih jenis tiket</option> <option value="domestik">Domestik - Rp 30.000</option> <option value="vip">VIP Package - Rp 150.000</option> <option value="international">Internasional - Rp 50.000</option> </select>
+       </div>
+       <div><label for="res-guests" class="block text-sm font-semibold mb-2">Jumlah Pengunjung *</label> <input type="number" id="res-guests" min="1" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-600 focus:ring-2 focus:ring-indigo-500 outline-none transition">
+       </div>
+      </div>
+      <div><label for="res-notes" class="block text-sm font-semibold mb-2">Catatan Tambahan</label> <textarea id="res-notes" rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-600 focus:ring-2 focus:ring-indigo-500 outline-none transition" placeholder="Permintaan khusus atau informasi tambahan..."></textarea>
+      </div><button type="submit" id="res-submit-btn" class="w-full px-8 py-4 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition transform hover:scale-105 font-semibold text-lg"> Kirim Pemesanan </button>
+     </form>
+    </div>
+   </div>
+  </section><!-- Contact & Feedback Section -->
+  <section id="contact" class="py-20 bg-white dark:bg-gray-900 transition-theme">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-4xl font-bold mb-12 text-center">Hubungi Kami &amp; Berikan Penilaian</h2>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12"><!-- Contact Form -->
+     <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-8 transition-theme">
+      <h3 class="text-2xl font-bold mb-6">Formulir Kontak</h3>
+      <form id="contact-form" class="space-y-6">
+       <div><label for="contact-name" class="block text-sm font-semibold mb-2">Nama Lengkap *</label> <input type="text" id="contact-name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:ring-2 focus:ring-indigo-500 outline-none transition">
+       </div>
+       <div><label for="contact-email" class="block text-sm font-semibold mb-2">Email *</label> <input type="email" id="contact-email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:ring-2 focus:ring-indigo-500 outline-none transition">
+       </div>
+       <div><label for="contact-message" class="block text-sm font-semibold mb-2">Pesan *</label> <textarea id="contact-message" rows="5" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:ring-2 focus:ring-indigo-500 outline-none transition"></textarea>
+       </div><button type="submit" id="contact-submit-btn" class="w-full px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition font-semibold"> Kirim Pesan </button>
+      </form>
+     </div><!-- Feedback/Rating Form -->
+     <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-8 transition-theme">
+      <h3 class="text-2xl font-bold mb-6">Form Saran &amp; Penilaian</h3>
+      <form id="feedback-form" class="space-y-6">
+       <div><label for="feedback-name" class="block text-sm font-semibold mb-2">Nama *</label> <input type="text" id="feedback-name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:ring-2 focus:ring-indigo-500 outline-none transition">
+       </div>
+       <div><label for="feedback-email" class="block text-sm font-semibold mb-2">Email *</label> <input type="email" id="feedback-email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:ring-2 focus:ring-indigo-500 outline-none transition">
+       </div>
+       <div><label class="block text-sm font-semibold mb-3">Rating Pengalaman *</label>
+        <div class="flex gap-2" id="rating-stars"><button type="button" class="rating-star text-4xl text-gray-300 hover:text-yellow-500 transition" data-rating="1">★</button> <button type="button" class="rating-star text-4xl text-gray-300 hover:text-yellow-500 transition" data-rating="2">★</button> <button type="button" class="rating-star text-4xl text-gray-300 hover:text-yellow-500 transition" data-rating="3">★</button> <button type="button" class="rating-star text-4xl text-gray-300 hover:text-yellow-500 transition" data-rating="4">★</button> <button type="button" class="rating-star text-4xl text-gray-300 hover:text-yellow-500 transition" data-rating="5">★</button>
+        </div><input type="hidden" id="feedback-rating" required>
+       </div>
+       <div><label for="feedback-message" class="block text-sm font-semibold mb-2">Saran &amp; Komentar *</label> <textarea id="feedback-message" rows="5" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:ring-2 focus:ring-indigo-500 outline-none transition"></textarea>
+       </div><button type="submit" id="feedback-submit-btn" class="w-full px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition font-semibold"> Kirim Penilaian </button>
+      </form>
+     </div>
+    </div><!-- Contact Info -->
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+     <div class="text-center p-6 bg-gray-50 dark:bg-gray-800 rounded-xl">
+      <div class="text-4xl mb-3">
+       📞
+      </div>
+      <h4 class="font-bold mb-2">Telepon</h4>
+      <p class="text-gray-600 dark:text-gray-300">+62 22 2786 0123</p>
+     </div>
+     <div class="text-center p-6 bg-gray-50 dark:bg-gray-800 rounded-xl">
+      <div class="text-4xl mb-3">
+       📧
+      </div>
+      <h4 class="font-bold mb-2">Email</h4>
+      <p class="text-gray-600 dark:text-gray-300">info@tangkubanperahu.com</p>
+     </div>
+     <div class="text-center p-6 bg-gray-50 dark:bg-gray-800 rounded-xl">
+      <div class="text-4xl mb-3">
+       ⏰
+      </div>
+      <h4 class="font-bold mb-2">Layanan Pelanggan</h4>
+      <p class="text-gray-600 dark:text-gray-300">Senin - Minggu, 08:00 - 17:00</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+     <div>
+      <div class="flex items-center space-x-2 mb-4">
+       <svg class="w-10 h-10" viewbox="0 0 100 100" fill="none"><path d="M50 10 L90 40 L70 80 L30 80 L10 40 Z" fill="currentColor" class="text-indigo-400" /> <circle cx="50" cy="50" r="15" fill="currentColor" class="text-purple-400" />
+       </svg><span class="text-xl font-bold">Tangkuban Perahu</span>
+      </div>
+      <p class="text-gray-400">Destinasi wisata alam terbaik di Bandung, Jawa Barat.</p>
+     </div>
+     <div>
+      <h4 class="font-bold mb-4">Menu Cepat</h4>
+      <ul class="space-y-2 text-gray-400">
+       <li><a href="#home" class="hover:text-white transition">Home</a></li>
+       <li><a href="#about" class="hover:text-white transition">Tentang</a></li>
+       <li><a href="#tickets" class="hover:text-white transition">Tiket</a></li>
+       <li><a href="#events" class="hover:text-white transition">Event</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-bold mb-4">Informasi</h4>
+      <ul class="space-y-2 text-gray-400">
+       <li><a href="#" class="hover:text-white transition">Kebijakan Privasi</a></li>
+       <li><a href="#" class="hover:text-white transition">Syarat &amp; Ketentuan</a></li>
+       <li><a href="#" class="hover:text-white transition">FAQ</a></li>
+       <li><a href="#contact" class="hover:text-white transition">Kontak</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-bold mb-4">Media Sosial</h4>
+      <div class="flex gap-4"><a href="#" class="text-2xl hover:text-indigo-400 transition" title="Facebook">📘</a> <a href="#" class="text-2xl hover:text-indigo-400 transition" title="Instagram">📷</a> <a href="#" class="text-2xl hover:text-indigo-400 transition" title="Twitter">🐦</a> <a href="#" class="text-2xl hover:text-indigo-400 transition" title="YouTube">🎥</a>
+      </div>
+     </div>
+    </div>
+    <div class="border-t border-gray-800 pt-8 text-center">
+     <p id="footer-text" class="text-gray-400">© 2024 Tangkuban Perahu Tourism. All rights reserved.</p>
+    </div>
+   </div>
+  </footer><!-- Chatbot Float Button -->
+  <div class="chatbot-float"><button id="chatbot-toggle" class="bg-indigo-600 text-white p-4 rounded-full shadow-2xl hover:bg-indigo-700 transition transform hover:scale-110">
+    <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 20 20"><path d="M2 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm3.293 1.293a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 01-1.414-1.414L7.586 10 5.293 7.707a1 1 0 010-1.414zM11 12a1 1 0 100 2h3a1 1 0 100-2h-3z" />
+    </svg></button> <!-- Chatbot Window -->
+   <div id="chatbot-window" class="hidden absolute bottom-20 right-0 w-80 bg-white dark:bg-gray-800 rounded-xl shadow-2xl overflow-hidden">
+    <div class="bg-indigo-600 p-4 flex items-center justify-between">
+     <div class="flex items-center">
+      <div class="text-2xl mr-2">
+       🤖
+      </div>
+      <div>
+       <h3 class="font-bold text-white">Panduan Wisata</h3>
+       <p class="text-xs text-indigo-200">Online</p>
+      </div>
+     </div><button id="chatbot-close" class="text-white hover:text-gray-200">
+      <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+      </svg></button>
+    </div>
+    <div id="chatbot-messages" class="h-80 overflow-y-auto p-4 space-y-3 bg-gray-50 dark:bg-gray-900">
+     <div class="flex items-start">
+      <div class="bg-indigo-100 dark:bg-indigo-900 text-indigo-900 dark:text-indigo-100 p-3 rounded-lg max-w-xs">
+       <p class="text-sm">Halo! Saya asisten virtual Tangkuban Perahu. Ada yang bisa saya bantu?</p>
+      </div>
+     </div>
+    </div>
+    <div class="p-4 border-t dark:border-gray-700">
+     <div class="flex gap-2 mb-2 flex-wrap"><button class="chatbot-quick-btn text-xs px-3 py-1 bg-gray-200 dark:bg-gray-700 rounded-full hover:bg-indigo-600 hover:text-white transition">Jam buka?</button> <button class="chatbot-quick-btn text-xs px-3 py-1 bg-gray-200 dark:bg-gray-700 rounded-full hover:bg-indigo-600 hover:text-white transition">Harga tiket?</button> <button class="chatbot-quick-btn text-xs px-3 py-1 bg-gray-200 dark:bg-gray-700 rounded-full hover:bg-indigo-600 hover:text-white transition">Cara ke sana?</button>
+     </div>
+     <div class="flex gap-2"><input type="text" id="chatbot-input" placeholder="Ketik pesan..." class="flex-1 px-3 py-2 border dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 focus:ring-2 focus:ring-indigo-500 outline-none text-sm"> <button id="chatbot-send" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">
+       <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
+       </svg></button>
+     </div>
+    </div>
+   </div>
+  </div><!-- Modal for Virtual Tour -->
+  <div id="virtual-tour-modal" class="hidden fixed inset-0 bg-black bg-opacity-75 z-50 flex items-center justify-center p-4">
+   <div class="bg-white dark:bg-gray-800 rounded-xl max-w-4xl w-full p-6 relative"><button id="close-virtual-tour" class="absolute top-4 right-4 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
+     <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+     </svg></button>
+    <h3 class="text-2xl font-bold mb-4">Virtual Tour 360°</h3>
+    <div class="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg h-96 flex items-center justify-center text-white">
+     <div class="text-center">
+      <div class="text-6xl mb-4">
+       🌐
+      </div>
+      <p class="text-xl font-bold">Virtual Tour 360° Experience</p>
+      <p class="text-sm opacity-80 mt-2">Jelajahi Tangkuban Perahu secara virtual</p>
+     </div>
+    </div>
+    <div class="mt-4 grid grid-cols-3 gap-2"><button class="p-3 bg-gray-100 dark:bg-gray-700 rounded hover:bg-gray-200 dark:hover:bg-gray-600 transition">📍 Kawah Ratu</button> <button class="p-3 bg-gray-100 dark:bg-gray-700 rounded hover:bg-gray-200 dark:hover:bg-gray-600 transition">📍 Kawah Upas</button> <button class="p-3 bg-gray-100 dark:bg-gray-700 rounded hover:bg-gray-200 dark:hover:bg-gray-600 transition">📍 Kawah Domas</button>
+    </div>
+   </div>
+  </div><!-- Video Modal -->
+  <div id="video-modal" class="hidden fixed inset-0 bg-black bg-opacity-75 z-50 flex items-center justify-center p-4">
+   <div class="bg-white dark:bg-gray-800 rounded-xl max-w-4xl w-full p-6 relative"><button id="close-video" class="absolute top-4 right-4 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
+     <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+     </svg></button>
+    <h3 class="text-2xl font-bold mb-4">Video Tour Tangkuban Perahu</h3>
+    <div class="bg-gradient-to-br from-blue-500 to-teal-600 rounded-lg h-96 flex items-center justify-center text-white">
+     <div class="text-center">
+      <div class="text-6xl mb-4">
+       ▶️
+      </div>
+      <p class="text-xl font-bold">Video Tour Experience</p>
+      <p class="text-sm opacity-80 mt-2">Nikmati keindahan Tangkuban Perahu dalam video</p>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      hero_title: "Tangkuban Perahu",
+      hero_subtitle: "Jelajahi Keajaiban Alam Bandung",
+      about_title: "Tentang Tangkuban Perahu",
+      about_description: "Tangkuban Perahu adalah gunung berapi aktif yang terletak di Jawa Barat, Indonesia. Dengan ketinggian 2.084 meter di atas permukaan laut, gunung ini menawarkan pemandangan kawah spektakuler dan udara sejuk pegunungan.",
+      footer_text: "© 2024 Tangkuban Perahu Tourism. All rights reserved.",
+      background_color: "#4f46e5",
+      text_color: "#1f2937",
+      primary_button_color: "#6366f1",
+      accent_color: "#8b5cf6",
+      surface_color: "#f3f4f6",
+      font_family: "system-ui",
+      font_size: 16
+    };
+
+    let currentLanguage = 'id';
+    let selectedRating = 0;
+    let allData = [];
+    
+    const translations = {
+      id: {
+        home: "Home",
+        about: "Tentang",
+        gallery: "Galeri",
+        tickets: "Tiket",
+        events: "Event",
+        blog: "Blog",
+        contact: "Kontak"
+      },
+      en: {
+        home: "Home",
+        about: "About",
+        gallery: "Gallery",
+        tickets: "Tickets",
+        events: "Events",
+        blog: "Blog",
+        contact: "Contact"
+      }
+    };
+
+    const dataHandler = {
+      onDataChanged(data) {
+        allData = data;
+        renderTestimonials(data);
+      }
+    };
+
+    async function onConfigChange(config) {
+      document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+      document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      document.getElementById('about-title').textContent = config.about_title || defaultConfig.about_title;
+      document.getElementById('about-description').textContent = config.about_description || defaultConfig.about_description;
+      document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+      
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'system-ui, -apple-system, sans-serif';
+      const baseSize = config.font_size || defaultConfig.font_size;
+      
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      document.documentElement.style.fontSize = `${baseSize}px`;
+      
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_button_color || defaultConfig.primary_button_color;
+      const accentColor = config.accent_color || defaultConfig.accent_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      
+      document.querySelectorAll('.gradient-overlay').forEach(el => {
+        el.style.background = `linear-gradient(135deg, ${bgColor} 0%, ${accentColor} 100%)`;
+      });
+      
+      document.querySelectorAll('.bg-indigo-600, .hover\\:bg-indigo-600').forEach(el => {
+        el.style.backgroundColor = primaryColor;
+      });
+      
+      document.querySelectorAll('.text-indigo-600').forEach(el => {
+        el.style.color = primaryColor;
+      });
+    }
+
+    async function init() {
+      if (window.dataSdk) {
+        const initResult = await window.dataSdk.init(dataHandler);
+        if (!initResult.isOk) {
+          console.error("Failed to initialize data SDK");
+        }
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () => config.background_color || defaultConfig.background_color,
+                set: (value) => {
+                  config.background_color = value;
+                  window.elementSdk.setConfig({ background_color: value });
+                }
+              },
+              {
+                get: () => config.surface_color || defaultConfig.surface_color,
+                set: (value) => {
+                  config.surface_color = value;
+                  window.elementSdk.setConfig({ surface_color: value });
+                }
+              },
+              {
+                get: () => config.text_color || defaultConfig.text_color,
+                set: (value) => {
+                  config.text_color = value;
+                  window.elementSdk.setConfig({ text_color: value });
+                }
+              },
+              {
+                get: () => config.primary_button_color || defaultConfig.primary_button_color,
+                set: (value) => {
+                  config.primary_button_color = value;
+                  window.elementSdk.setConfig({ primary_button_color: value });
+                }
+              },
+              {
+                get: () => config.accent_color || defaultConfig.accent_color,
+                set: (value) => {
+                  config.accent_color = value;
+                  window.elementSdk.setConfig({ accent_color: value });
+                }
+              }
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => config.font_family || defaultConfig.font_family,
+              set: (value) => {
+                config.font_family = value;
+                window.elementSdk.setConfig({ font_family: value });
+              }
+            },
+            fontSizeable: {
+              get: () => config.font_size || defaultConfig.font_size,
+              set: (value) => {
+                config.font_size = value;
+                window.elementSdk.setConfig({ font_size: value });
+              }
+            }
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ["hero_title", config.hero_title || defaultConfig.hero_title],
+            ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+            ["about_title", config.about_title || defaultConfig.about_title],
+            ["about_description", config.about_description || defaultConfig.about_description],
+            ["footer_text", config.footer_text || defaultConfig.footer_text]
+          ])
+        });
+      }
+    }
+
+    function renderTestimonials(data) {
+      const testimonials = data.filter(item => item.type === 'feedback');
+      const container = document.getElementById('testimonials-carousel');
+      
+      if (testimonials.length === 0) {
+        container.innerHTML = '<div class="w-full text-center text-gray-500 py-8">Belum ada testimoni. Jadilah yang pertama memberikan ulasan!</div>';
+        return;
+      }
+      
+      container.innerHTML = testimonials.map(item => `
+        <div class="flex-shrink-0 w-80 bg-white dark:bg-gray-700 rounded-xl p-6 shadow-lg">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-900 rounded-full flex items-center justify-center text-2xl mr-3">
+              👤
+            </div>
+            <div>
+              <p class="font-bold">${item.name || 'Anonymous'}</p>
+              <div class="text-yellow-500">
+                ${'★'.repeat(item.rating || 0)}${'☆'.repeat(5 - (item.rating || 0))}
+              </div>
+            </div>
+          </div>
+          <p class="text-gray-600 dark:text-gray-300">${item.message || ''}</p>
+          <p class="text-xs text-gray-400 mt-3">${new Date(item.date).toLocaleDateString('id-ID')}</p>
+        </div>
+      `).join('');
+    }
+
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      const bgColor = type === 'success' ? 'bg-green-500' : type === 'error' ? 'bg-red-500' : 'bg-blue-500';
+      
+      toast.innerHTML = `
+        <div class="${bgColor} text-white px-6 py-4 rounded-lg shadow-lg">
+          <p class="font-semibold">${message}</p>
+        </div>
+      `;
+      
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    function animateCounter(element, target, duration = 2000) {
+      let current = 0;
+      const increment = target / (duration / 16);
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          element.textContent = target.toLocaleString('id-ID');
+          clearInterval(timer);
+        } else {
+          element.textContent = Math.floor(current).toLocaleString('id-ID');
+        }
+      }, 16);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      animateCounter(document.getElementById('visitor-counter'), 487560);
+    });
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+
+    document.getElementById('mobile-menu-toggle').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    document.getElementById('language-select').addEventListener('change', (e) => {
+      currentLanguage = e.target.value;
+      document.querySelectorAll('.nav-link').forEach((link, index) => {
+        const keys = ['home', 'about', 'gallery', 'tickets', 'events', 'blog', 'contact'];
+        link.textContent = translations[currentLanguage][keys[index]];
+      });
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const category = btn.dataset.category;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-indigo-600', 'text-white');
+          b.classList.add('bg-white', 'dark:bg-gray-700');
+        });
+        btn.classList.add('bg-indigo-600', 'text-white');
+        btn.classList.remove('bg-white', 'dark:bg-gray-700');
+        
+        document.querySelectorAll('.gallery-item').forEach(item => {
+          if (category === 'all' || item.dataset.category === category) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    document.getElementById('prev-testimonial').addEventListener('click', () => {
+      document.getElementById('testimonials-carousel').scrollBy({ left: -320, behavior: 'smooth' });
+    });
+
+    document.getElementById('next-testimonial').addEventListener('click', () => {
+      document.getElementById('testimonials-carousel').scrollBy({ left: 320, behavior: 'smooth' });
+    });
+
+    document.getElementById('virtual-tour-btn').addEventListener('click', () => {
+      document.getElementById('virtual-tour-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('close-virtual-tour').addEventListener('click', () => {
+      document.getElementById('virtual-tour-modal').classList.add('hidden');
+    });
+
+    document.getElementById('play-video-btn').addEventListener('click', () => {
+      document.getElementById('video-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('close-video').addEventListener('click', () => {
+      document.getElementById('video-modal').classList.add('hidden');
+    });
+
+    document.getElementById('chatbot-toggle').addEventListener('click', () => {
+      document.getElementById('chatbot-window').classList.toggle('hidden');
+    });
+
+    document.getElementById('chatbot-close').addEventListener('click', () => {
+      document.getElementById('chatbot-window').classList.add('hidden');
+    });
+
+    document.querySelectorAll('.chatbot-quick-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const question = btn.textContent;
+        addChatMessage(question, 'user');
+        
+        setTimeout(() => {
+          let answer = '';
+          if (question.includes('Jam buka')) {
+            answer = 'Tangkuban Perahu buka setiap hari dari pukul 08:00 - 17:00 WIB untuk hari kerja, dan 07:00 - 18:00 WIB untuk akhir pekan dan hari libur.';
+          } else if (question.includes('Harga tiket')) {
+            answer = 'Harga tiket: Domestik Rp 30.000, Internasional Rp 50.000, VIP Package Rp 150.000 per orang.';
+          } else if (question.includes('Cara ke sana')) {
+            answer = 'Dari Bandung, ambil rute menuju Lembang. Jarak sekitar 30 km dengan waktu tempuh 45-60 menit. Tersedia kendaraan pribadi, taksi online, dan bus wisata.';
+          }
+          addChatMessage(answer, 'bot');
+        }, 500);
+      });
+    });
+
+    document.getElementById('chatbot-send').addEventListener('click', () => {
+      const input = document.getElementById('chatbot-input');
+      const message = input.value.trim();
+      if (message) {
+        addChatMessage(message, 'user');
+        input.value = '';
+        
+        setTimeout(() => {
+          addChatMessage('Terima kasih atas pertanyaan Anda! Tim kami akan segera membantu. Untuk informasi lebih lanjut, silakan hubungi customer service kami.', 'bot');
+        }, 500);
+      }
+    });
+
+    document.getElementById('chatbot-input').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        document.getElementById('chatbot-send').click();
+      }
+    });
+
+    function addChatMessage(message, sender) {
+      const container = document.getElementById('chatbot-messages');
+      const isBot = sender === 'bot';
+      
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `flex items-start ${isBot ? '' : 'justify-end'}`;
+      messageDiv.innerHTML = `
+        <div class="${isBot ? 'bg-indigo-100 dark:bg-indigo-900 text-indigo-900 dark:text-indigo-100' : 'bg-gray-200 dark:bg-gray-700'} p-3 rounded-lg max-w-xs">
+          <p class="text-sm">${message}</p>
+        </div>
+      `;
+      
+      container.appendChild(messageDiv);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    document.querySelectorAll('.rating-star').forEach(star => {
+      star.addEventListener('click', () => {
+        selectedRating = parseInt(star.dataset.rating);
+        document.getElementById('feedback-rating').value = selectedRating;
+        
+        document.querySelectorAll('.rating-star').forEach((s, index) => {
+          if (index < selectedRating) {
+            s.classList.remove('text-gray-300');
+            s.classList.add('text-yellow-500');
+          } else {
+            s.classList.add('text-gray-300');
+            s.classList.remove('text-yellow-500');
+          }
+        });
+      });
+    });
+
+    document.getElementById('reservation-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('res-submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Mengirim...';
+      
+      if (allData.length >= 999) {
+        showToast('Maaf, batas maksimal 999 pemesanan telah tercapai. Silakan hubungi kami langsung.', 'error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Kirim Pemesanan';
+        return;
+      }
+      
+      const formData = {
+        type: 'reservation',
+        name: document.getElementById('res-name').value,
+        email: document.getElementById('res-email').value,
+        message: `Telepon: ${document.getElementById('res-phone').value}, Tanggal: ${document.getElementById('res-date').value}, Tiket: ${document.getElementById('res-ticket-type').value}, Jumlah: ${document.getElementById('res-guests').value}, Catatan: ${document.getElementById('res-notes').value}`,
+        date: new Date().toISOString(),
+        language: currentLanguage
+      };
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.create(formData);
+        if (result.isOk) {
+          showToast('Pemesanan berhasil dikirim! Kami akan menghubungi Anda segera.', 'success');
+          document.getElementById('reservation-form').reset();
+        } else {
+          showToast('Gagal mengirim pemesanan. Silakan coba lagi.', 'error');
+        }
+      }
+      
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Kirim Pemesanan';
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('contact-submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Mengirim...';
+      
+      if (allData.length >= 999) {
+        showToast('Maaf, batas maksimal 999 pesan telah tercapai. Silakan hubungi kami melalui telepon.', 'error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Kirim Pesan';
+        return;
+      }
+      
+      const formData = {
+        type: 'contact',
+        name: document.getElementById('contact-name').value,
+        email: document.getElementById('contact-email').value,
+        message: document.getElementById('contact-message').value,
+        date: new Date().toISOString(),
+        language: currentLanguage
+      };
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.create(formData);
+        if (result.isOk) {
+          showToast('Pesan berhasil dikirim! Kami akan membalas segera.', 'success');
+          document.getElementById('contact-form').reset();
+        } else {
+          showToast('Gagal mengirim pesan. Silakan coba lagi.', 'error');
+        }
+      }
+      
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Kirim Pesan';
+    });
+
+    document.getElementById('feedback-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      if (selectedRating === 0) {
+        showToast('Silakan pilih rating terlebih dahulu.', 'error');
+        return;
+      }
+      
+      const submitBtn = document.getElementById('feedback-submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Mengirim...';
+      
+      if (allData.length >= 999) {
+        showToast('Maaf, batas maksimal 999 testimoni telah tercapai.', 'error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Kirim Penilaian';
+        return;
+      }
+      
+      const formData = {
+        type: 'feedback',
+        name: document.getElementById('feedback-name').value,
+        email: document.getElementById('feedback-email').value,
+        message: document.getElementById('feedback-message').value,
+        rating: selectedRating,
+        date: new Date().toISOString(),
+        language: currentLanguage
+      };
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.create(formData);
+        if (result.isOk) {
+          showToast('Terima kasih atas penilaian Anda!', 'success');
+          document.getElementById('feedback-form').reset();
+          selectedRating = 0;
+          document.querySelectorAll('.rating-star').forEach(s => {
+            s.classList.add('text-gray-300');
+            s.classList.remove('text-yellow-500');
+          });
+        } else {
+          showToast('Gagal mengirim penilaian. Silakan coba lagi.', 'error');
+        }
+      }
+      
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Kirim Penilaian';
+    });
+
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+        navbar.classList.add('shadow-lg');
+      } else {
+        navbar.style.backgroundColor = 'transparent';
+        navbar.classList.remove('shadow-lg');
+      }
+    });
+
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a8b826f70a0b995',t:'MTc2NDg1MzQ2NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
